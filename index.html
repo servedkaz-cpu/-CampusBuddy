@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusBuddy — MVP</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-shape bg-shape-one"></div>
+  <div class="bg-shape bg-shape-two"></div>
+
+  <header class="topbar">
+    <button id="backBtn" class="icon-btn back-btn" title="Назад">←</button>
+    <div class="logo">
+      <span class="logo-mark">CB</span>
+      <span>CampusBuddy</span>
+    </div>
+    <nav class="topnav">
+      <button id="homeNavBtn">Главная</button>
+      <button data-route="faq">FAQ</button>
+      <button id="roleNavBtn" data-route="login">Вход</button>
+      <button id="logoutBtn" class="logout-btn hidden">Выход</button>
+    </nav>
+  </header>
+
+  <main class="app-shell">
+    <section id="landing" class="screen active">
+      <div class="hero-card">
+        <div class="hero-content">
+          <div class="eyebrow">MVP для адаптации первокурсников</div>
+          <h1>Помощь первокурснику без хаоса в чатах</h1>
+          <p>
+            CampusBuddy помогает создать заявку, увидеть статус обращения и получить ответ наставника в одном месте.
+          </p>
+          <div class="actions">
+            <button class="primary-btn" data-route="login">Начать</button>
+            <button class="ghost-btn" data-route="faq">Открыть FAQ</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="phone-preview">
+            <div class="phone-top"></div>
+            <div class="mini-card blue">Создать заявку</div>
+            <div class="mini-card green">Статус: принята</div>
+            <div class="mini-card orange">Чат с наставником</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cards three">
+        <div class="info-card">
+          <span class="icon-circle">1</span>
+          <h3>Создайте заявку</h3>
+          <p>Выберите категорию и кратко опишите проблему.</p>
+        </div>
+        <div class="info-card">
+          <span class="icon-circle">2</span>
+          <h3>Следите за статусом</h3>
+          <p>Заявка не теряется: видно, создана она или принята наставником.</p>
+        </div>
+        <div class="info-card">
+          <span class="icon-circle">3</span>
+          <h3>Получите ответ</h3>
+          <p>Наставник отвечает в чате, а затем заявка закрывается и оценивается.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="login" class="screen">
+      <div class="screen-head">
+        <h2>Вход и выбор роли</h2>
+        <p>Для демонстрации пароль не используется. Выберите роль и перейдите в интерфейс.</p>
+      </div>
+      <div class="panel form-panel">
+        <label>Email / телефон</label>
+        <input id="loginEmail" type="text" value="artem@student.ru" />
+
+        <label>Роль пользователя</label>
+        <select id="roleSelect">
+          <option value="student">Первокурсник</option>
+          <option value="mentor">Наставник</option>
+          <option value="curator">Куратор</option>
+        </select>
+
+        <button id="loginBtn" class="primary-btn full">Войти</button>
+
+        <div class="hint-box">
+          <b>Тестовые роли:</b><br>
+          Первокурсник — создает несколько заявок. Наставник — принимает заявки. Куратор — просматривает обращения.
+        </div>
+      </div>
+    </section>
+
+    <section id="home" class="screen">
+      <div class="screen-head">
+        <h2 id="homeTitle">Главный экран</h2>
+        <p id="homeSubtitle">Основные действия доступны с первого экрана.</p>
+      </div>
+
+      <div id="studentHome" class="role-home">
+        <div class="quick-actions">
+          <button class="big-action primary-gradient" data-route="create">
+            <span>＋</span>
+            <b>Создать заявку</b>
+            <small>Можно создать несколько заявок подряд</small>
+          </button>
+          <button class="big-action blue-gradient" data-route="faq">
+            <span>?</span>
+            <b>FAQ / Помощь</b>
+            <small>Найти быстрый ответ</small>
+          </button>
+        </div>
+
+        <div class="panel">
+          <h3>Мои заявки</h3>
+          <div id="studentRequestList" class="request-list"></div>
+        </div>
+      </div>
+
+      <div id="mentorHome" class="role-home hidden">
+        <div class="panel">
+          <h3>Новые заявки</h3>
+          <div id="mentorRequestList" class="request-list"></div>
+        </div>
+      </div>
+
+      <div id="curatorHome" class="role-home hidden">
+        <div class="panel">
+          <h3>Заявки студентов</h3>
+          <div id="curatorRequestList" class="request-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="create" class="screen">
+      <div class="screen-head">
+        <h2>Создание заявки</h2>
+        <p>Если выбрана категория «Другое», появится отдельное поле «Тема».</p>
+      </div>
+
+      <form id="requestForm" class="panel form-panel wide">
+        <div class="form-grid">
+          <div>
+            <label>Категория</label>
+            <select id="category" required>
+              <option value="Справки и документы">Справки и документы</option>
+              <option value="Общежитие">Общежитие</option>
+              <option value="Расписание">Расписание</option>
+              <option value="Учебные материалы">Учебные материалы</option>
+              <option value="Другое">Другое</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Группа</label>
+            <input id="groupName" type="text" value="ИКИТ-1" />
+          </div>
+
+          <div id="titleField" class="span-two hidden">
+            <label>Тема</label>
+            <input id="title" type="text" placeholder="Например: вопрос по пропуску" />
+          </div>
+
+          <div class="span-two">
+            <label>Описание проблемы</label>
+            <textarea id="description" rows="5" placeholder="Кратко опишите, что случилось" required></textarea>
+          </div>
+
+          <div class="span-two">
+            <label>Телефон для связи</label>
+            <input id="phone" type="text" placeholder="+7..." />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="primary-btn">Отправить заявку</button>
+          <button type="button" class="ghost-btn" data-route="home">Вернуться на главный экран</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="status" class="screen">
+      <div class="screen-head">
+        <h2>Статус заявки</h2>
+        <p>Пользователь видит, что обращение создано и не потерялось.</p>
+      </div>
+      <div class="panel" id="statusPanel"></div>
+    </section>
+
+    <section id="chat" class="screen">
+      <div class="screen-head">
+        <h2>Чат с наставником</h2>
+        <p>Диалог привязан к конкретной заявке, а не к общему чату группы.</p>
+      </div>
+      <div class="panel chat-panel">
+        <div id="curatorChatNotice" class="notice hidden">Режим просмотра: куратор видит переписку по заявке, но не отправляет сообщения.</div>
+        <div id="chatBox" class="chat"></div>
+        <div class="chat-input" id="chatInputRow">
+          <input id="messageInput" type="text" placeholder="Напишите сообщение..." />
+          <button id="sendMessageBtn" class="primary-btn">Отправить</button>
+        </div>
+        <button id="finishBtn" class="ghost-btn">Завершить и оценить помощь</button>
+      </div>
+    </section>
+
+    <section id="faq" class="screen">
+      <div class="screen-head">
+        <h2>FAQ / Помощь</h2>
+        <p>Быстрые ответы снижают количество повторяющихся заявок.</p>
+      </div>
+      <div class="panel">
+        <input id="faqSearch" class="search" type="text" placeholder="Поиск по вопросам, категориям и ответам" />
+        <div id="faqList" class="faq-list"></div>
+        <div id="faqEmpty" class="empty-state hidden">Ничего не найдено. Попробуйте другой запрос или создайте заявку.</div>
+        <div id="faqRoleNotice" class="inline-message hidden"></div>
+        <button id="faqCreateRequestBtn" class="primary-btn" data-route="create">Не нашел ответ? Создать заявку</button>
+
+        <div id="faqAdminPanel" class="admin-faq-panel hidden">
+          <h3>Добавить FAQ</h3>
+          <p class="muted">Этот блок виден только куратору. Новая запись сразу появляется в списке FAQ и участвует в поиске.</p>
+
+          <label>Категория FAQ</label>
+          <select id="faqCategoryInput">
+            <option value="Справки и документы">Справки и документы</option>
+            <option value="Общежитие">Общежитие</option>
+            <option value="Расписание">Расписание</option>
+            <option value="Учебные материалы">Учебные материалы</option>
+            <option value="Другое">Другое</option>
+          </select>
+
+          <label>Вопрос</label>
+          <input id="faqQuestionInput" type="text" placeholder="Например: где получить справку?" />
+
+          <label>Ответ</label>
+          <textarea id="faqAnswerInput" rows="4" placeholder="Краткая инструкция для первокурсника"></textarea>
+
+          <div id="faqAdminMessage" class="inline-message hidden"></div>
+
+          <button id="addFaqBtn" class="primary-btn full">Добавить в FAQ</button>
+
+          <h3 class="mt">FAQ, добавленные куратором</h3>
+          <div id="curatorFaqList" class="faq-mini-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="data" class="screen">
+      <div class="screen-head">
+        <h2>Тестовые данные</h2>
+        <p>Данные формы сохраняются в localStorage браузера как MVP-хранилище. Все созданные заявки остаются в списке.</p>
+      </div>
+      <div class="panel">
+        <div class="actions">
+          <button id="seedBtn" class="primary-btn">Добавить 3 тестовые записи</button>
+          <button class="ghost-btn" id="clearBtn">Очистить данные</button>
+        </div>
+        <pre id="dataView"></pre>
+      </div>
+    </section>
+  </main>
+
+  <div id="ratingModal" class="modal hidden">
+    <div class="modal-card">
+      <button id="closeRatingBtn" class="modal-close">×</button>
+      <h2>Оценка помощи</h2>
+      <p>Оцените ответ наставника. Эта оценка сохранится вместе с заявкой.</p>
+
+      <label>Оценка</label>
+      <select id="ratingValue">
+        <option value="5">5 — отлично</option>
+        <option value="4">4 — хорошо</option>
+        <option value="3">3 — нормально</option>
+        <option value="2">2 — плохо</option>
+        <option value="1">1 — не помогло</option>
+      </select>
+
+      <label>Комментарий</label>
+      <textarea id="ratingComment" rows="4" placeholder="Например: наставник быстро объяснил, куда обратиться"></textarea>
+
+      <div class="actions">
+        <button id="saveRatingBtn" class="primary-btn">Сохранить оценку</button>
+        <button id="cancelRatingBtn" class="ghost-btn">Отмена</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <button class="footer-btn" data-route="data">Показать хранилище</button>
+    <span>CampusBuddy MVP • Track B Code-First</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
