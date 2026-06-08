@@ -1,0 +1,16 @@
+### Проверка API
+GET http://localhost:3000/api/health
+
+### Создать заявку
+POST http://localhost:3000/api/requests
+Content-Type: application/json
+
+{
+  "student_id": "u_student_1",
+  "student_name": "Артём Кузнецов",
+  "category": "Справки и документы",
+  "title": "Справки и документы",
+  "description": "Нужна справка для общежития",
+  "group_name": "ИКИТ-1",
+  "phone": "+79000000000"
+}

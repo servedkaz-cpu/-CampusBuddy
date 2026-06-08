@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CampusBuddy — MVP</title>
+  <title>CampusBuddy — API Integration</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -19,6 +19,7 @@
     <nav class="topnav">
       <button id="homeNavBtn">Главная</button>
       <button data-route="faq">FAQ</button>
+      <button data-route="crm">CRM</button>
       <button id="roleNavBtn" data-route="login">Вход</button>
       <button id="logoutBtn" class="logout-btn hidden">Выход</button>
     </nav>
@@ -28,7 +29,7 @@
     <section id="landing" class="screen active">
       <div class="hero-card">
         <div class="hero-content">
-          <div class="eyebrow">MVP для адаптации первокурсников</div>
+          <div class="eyebrow">API-интеграция для CampusBuddy</div>
           <h1>Помощь первокурснику без хаоса в чатах</h1>
           <p>
             CampusBuddy помогает создать заявку, увидеть статус обращения и получить ответ наставника в одном месте.
@@ -245,6 +246,70 @@
       </div>
     </section>
 
+    <section id="crm" class="screen">
+      <div class="screen-head crm-hero campus-crm-hero">
+        <div>
+          <div class="eyebrow">CampusBuddy CRM</div>
+          <h2>Центр обращений первокурсников</h2>
+          <p>
+            Внутренняя CRM CampusBuddy показывает обращения студентов, их статусы,
+            описание проблемы, наставника, комментарий и быстрый переход в чат.
+          </p>
+        </div>
+        <div class="actions crm-hero-actions">
+          <button id="crmExportBtn" class="primary-btn">Экспорт CSV</button>
+          <button id="crmRefreshBtn" class="ghost-btn">Обновить</button>
+        </div>
+      </div>
+
+      <div class="crm-stats-grid campus-stats-grid">
+        <div class="crm-stat-card campus-stat-card">
+          <span id="crmTotal">0</span>
+          <p>Все обращения</p>
+        </div>
+        <div class="crm-stat-card campus-stat-card">
+          <span id="crmCreated">0</span>
+          <p>Новые</p>
+        </div>
+        <div class="crm-stat-card campus-stat-card">
+          <span id="crmProgress">0</span>
+          <p>В работе</p>
+        </div>
+        <div class="crm-stat-card campus-stat-card">
+          <span id="crmCompleted">0</span>
+          <p>Закрытые</p>
+        </div>
+      </div>
+
+      <div class="panel campus-crm-panel">
+        <div id="crmAccessNotice" class="inline-message hidden"></div>
+
+        <div class="campus-crm-toolbar">
+          <div class="crm-filter-buttons">
+            <button class="small-btn active" data-crm-status="all">Все</button>
+            <button class="small-btn" data-crm-status="created">Новые</button>
+            <button class="small-btn" data-crm-status="in_progress">В работе</button>
+            <button class="small-btn" data-crm-status="completed">Закрытые</button>
+          </div>
+
+          <select id="crmCategoryFilter">
+            <option value="all">Все категории</option>
+            <option value="Справки и документы">Справки и документы</option>
+            <option value="Общежитие">Общежитие</option>
+            <option value="Расписание">Расписание</option>
+            <option value="Учебные материалы">Учебные материалы</option>
+            <option value="Другое">Другое</option>
+          </select>
+
+          <input id="crmSearch" type="text" placeholder="Поиск: студент, группа, описание..." />
+        </div>
+
+        <div id="crmCards" class="campus-crm-cards"></div>
+      </div>
+    </section>
+
+
+
     <section id="data" class="screen">
       <div class="screen-head">
         <h2>Тестовые данные</h2>
@@ -254,7 +319,9 @@
         <div class="actions">
           <button id="seedBtn" class="primary-btn">Добавить 3 тестовые записи</button>
           <button class="ghost-btn" id="clearBtn">Очистить данные</button>
+          <button class="ghost-btn" id="reloadDataBtn">Обновить данные из API</button>
         </div>
+        <div class="hint-box">Данные загружаются через API: <b>GET /api/requests</b> и <b>GET /api/faq</b>.</div>
         <pre id="dataView"></pre>
       </div>
     </section>
@@ -287,7 +354,7 @@
 
   <footer class="footer">
     <button class="footer-btn" data-route="data">Показать хранилище</button>
-    <span>CampusBuddy MVP • Track B Code-First</span>
+    <span>CampusBuddy • API Integration</span>
   </footer>
 
   <script src="app.js"></script>
